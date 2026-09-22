@@ -1,0 +1,48 @@
+{
+  "common": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "international": "International",
+    "contact": "Contact",
+    "requestConsultation": "Request a Consultation",
+    "viewServices": "Discover our services",
+    "learnMore": "Learn more",
+    "allServices": "View all services"
+  },
+  "home": {
+    "heroEyebrow": "Business Bureau & Commercial Development",
+    "heroHeadline": "Your partner to develop your opportunities in Algeria",
+    "heroDescription": "Afromim supports companies, investors, and partners in their development projects, commercial representation, and networking in Algeria.",
+    "trustTitle": "Creating connections. Identifying opportunities. Developing businesses.",
+    "trustItems": [
+      {
+        "title": "Local Expertise",
+        "description": "An understanding of the Algerian market and economic environment."
+      },
+      {
+        "title": "Professional Network",
+        "description": "Connecting with relevant partners, suppliers, and key players."
+      },
+      {
+        "title": "Support",
+        "description": "Tailored support adapted to the needs of each project."
+      }
+    ],
+    "servicesEyebrow": "Our Expertise",
+    "servicesTitle": "Solutions to transform opportunities into commercial relationships.",
+    "internationalEyebrow": "International Business",
+    "internationalTitle": "Looking to develop your business in Algeria?",
+    "internationalDescription": "Afromim assists foreign companies in understanding the Algerian market and their search for partners and opportunities.",
+    "internationalCta": "Discuss your project",
+    "algeriaEyebrow": "Algeria",
+    "algeriaTitle": "A market. Opportunities. A local network.",
+    "algeriaDescription": "Presenting Algeria as a market to explore while positioning Afromim as a local point of contact capable of facilitating initial connections.",
+    "algeriaCta": "Explore our services",
+    "whyAfromimTitle": "Why work with Afromim?",
+    "processTitle": "How we support you",
+    "ctaTitle": "Let's talk about your next project.",
+    "ctaDescription": "Looking for a partner, an opportunity, or want to develop your business in Algeria? Contact Afromim.",
+    "whatsappCta": "Contact us on WhatsApp"
+  }
+}
