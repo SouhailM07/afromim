@@ -2,13 +2,13 @@ import {NextIntlClientProvider} from 'next-intl';
 import {getMessages} from 'next-intl/server';
 import {notFound} from 'next/navigation';
 import {routing} from '@/i18n/routing';
-import {Inter, Playfair_Display} from 'next/font/google';
+import {Outfit, Lora} from 'next/font/google';
 import '../globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' });
+const sans = Outfit({ subsets: ['latin'], variable: '--font-sans' });
+const serif = Lora({ subsets: ['latin'], variable: '--font-playfair' }); // Keep the variable name to avoid breaking CSS
 
 export default async function LocaleLayout({
   children,
@@ -31,8 +31,8 @@ export default async function LocaleLayout({
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
 
   return (
-    <html lang={locale} dir={dir} className={`${inter.variable} ${playfair.variable}`}>
-      <body className="font-sans bg-white text-slate-900 antialiased min-h-screen flex flex-col">
+    <html lang={locale} dir={dir} className={`${sans.variable} ${serif.variable}`}>
+      <body className="font-sans bg-[#FDFBF7] text-brand-navy antialiased min-h-screen flex flex-col">
         <NextIntlClientProvider messages={messages}>
           <Navbar />
           <main className="flex-grow">

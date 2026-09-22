@@ -1,20 +1,12 @@
 "use client";
 
 import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
-import { Button } from '@/components/ui/button';
 import { servicesList } from '@/config/services';
 
 export function ServicesOverview() {
   const t = useTranslations('home');
   const tCommon = useTranslations('common');
-
-  // Hardcode the descriptions matching the initial spec for now, 
-  // or fetch from translations if they existed. I will use the translation keys 
-  // we could add, but since we didn't add them yet, I'll add them to the json or just fallback.
-  // Wait, I should add them to the dictionaries.
-  // For now I'll use placeholders if they don't exist.
 
   const services = [
     {
@@ -40,74 +32,106 @@ export function ServicesOverview() {
   ];
 
   return (
-    <section className="py-24 bg-brand-gray-light">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+    <section className="py-32 bg-white">
+      <div className="container mx-auto px-4 md:px-6 max-w-7xl">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-6">
           <div className="max-w-2xl">
-            <motion.p 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="text-brand-gold uppercase tracking-widest text-sm font-semibold mb-4"
-            >
-              {t('servicesEyebrow')}
-            </motion.p>
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="font-serif text-3xl md:text-4xl font-bold text-brand-navy"
-            >
-              {t('servicesTitle')}
-            </motion.h2>
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-brand-navy tracking-tight">
+              Expertise &<br /> Domaines d'intervention
+            </h2>
           </div>
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <Button variant="outline" asChild>
-              <Link href="/services">
-                {tCommon('allServices')}
-              </Link>
-            </Button>
-          </motion.div>
+          <div>
+            <Link 
+              href="/services"
+              className="group relative inline-flex items-center justify-between rounded-full bg-white text-brand-navy border border-brand-navy/10 pl-6 pr-2 py-2 hover:bg-brand-gray-light transition-all"
+            >
+              <span className="font-medium mr-4 text-sm">{tCommon('allServices')}</span>
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-navy/5 group-hover:bg-brand-navy/10 transition-colors">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" className="rtl:rotate-180">
+                  <path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd"></path>
+                </svg>
+              </div>
+            </Link>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {services.map((service, index) => (
-            <motion.div
-              key={service.slug}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
-            >
-              <Link 
-                href={`/services/${service.slug}`}
-                className="group block h-full bg-white p-8 rounded-xl border border-brand-navy/5 shadow-sm hover:shadow-md transition-all hover:border-brand-gold/30"
-              >
-                <div className="flex justify-between items-start mb-6">
-                  <div className="bg-brand-gray-light w-12 h-12 rounded-lg flex items-center justify-center text-brand-navy group-hover:bg-brand-navy group-hover:text-brand-gold transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <div className="text-brand-gray/40 group-hover:text-brand-gold transition-colors rtl:rotate-180">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </div>
+        {/* Asymmetrical Bento Grid with Doppelrand Architecture */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          {/* Card 1: Large Span */}
+          <div className="md:col-span-8 group relative bg-black/[0.03] p-1.5 rounded-[2rem] ring-1 ring-black/5">
+            <Link href={`/services/${services[0].slug}`} className="block h-full bg-white rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
+              <div className="flex flex-col h-full justify-between min-h-[300px]">
+                <div className="w-12 h-12 rounded-full border border-brand-navy/10 flex items-center justify-center text-brand-navy mb-8">
+                  <span className="font-serif italic font-bold">01</span>
                 </div>
-                <h3 className="font-serif text-xl font-bold text-brand-navy mb-3 group-hover:text-brand-gold transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-brand-gray">
-                  {service.description}
-                </p>
-              </Link>
-            </motion.div>
-          ))}
+                <div>
+                  <h3 className="font-serif text-3xl font-bold text-brand-navy mb-4">
+                    {services[0].title}
+                  </h3>
+                  <p className="text-brand-gray text-lg max-w-md leading-relaxed">
+                    {services[0].description}
+                  </p>
+                </div>
+              </div>
+            </Link>
+          </div>
+
+          {/* Card 2: Small Span */}
+          <div className="md:col-span-4 group relative bg-black/[0.03] p-1.5 rounded-[2rem] ring-1 ring-black/5">
+            <Link href={`/services/${services[1].slug}`} className="block h-full bg-brand-navy text-white rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
+              <div className="flex flex-col h-full justify-between min-h-[300px]">
+                <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white mb-8">
+                  <span className="font-serif italic font-bold text-brand-gold">02</span>
+                </div>
+                <div>
+                  <h3 className="font-serif text-2xl font-bold mb-4">
+                    {services[1].title}
+                  </h3>
+                  <p className="text-white/70 leading-relaxed">
+                    {services[1].description}
+                  </p>
+                </div>
+              </div>
+            </Link>
+          </div>
+
+          {/* Card 3: Small Span */}
+          <div className="md:col-span-5 group relative bg-[#FDFBF7] p-1.5 rounded-[2rem] ring-1 ring-black/5">
+            <Link href={`/services/${services[2].slug}`} className="block h-full bg-white rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
+              <div className="flex flex-col h-full justify-between min-h-[300px]">
+                <div className="w-12 h-12 rounded-full border border-brand-navy/10 flex items-center justify-center text-brand-navy mb-8">
+                  <span className="font-serif italic font-bold">03</span>
+                </div>
+                <div>
+                  <h3 className="font-serif text-2xl font-bold text-brand-navy mb-4">
+                    {services[2].title}
+                  </h3>
+                  <p className="text-brand-gray leading-relaxed">
+                    {services[2].description}
+                  </p>
+                </div>
+              </div>
+            </Link>
+          </div>
+
+          {/* Card 4: Large Span */}
+          <div className="md:col-span-7 group relative bg-black/[0.03] p-1.5 rounded-[2rem] ring-1 ring-black/5">
+            <Link href={`/services/${services[3].slug}`} className="block h-full bg-white rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
+              <div className="flex flex-col h-full justify-between min-h-[300px]">
+                <div className="w-12 h-12 rounded-full border border-brand-navy/10 flex items-center justify-center text-brand-navy mb-8">
+                  <span className="font-serif italic font-bold">04</span>
+                </div>
+                <div>
+                  <h3 className="font-serif text-3xl font-bold text-brand-navy mb-4">
+                    {services[3].title}
+                  </h3>
+                  <p className="text-brand-gray text-lg max-w-md leading-relaxed">
+                    {services[3].description}
+                  </p>
+                </div>
+              </div>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

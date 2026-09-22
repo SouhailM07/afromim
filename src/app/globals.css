@@ -7,7 +7,7 @@
   --color-brand-gray: #64748B;
   --color-brand-gray-light: #F1F5F9;
   
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-sans);
   --font-serif: var(--font-playfair);
 }
 
