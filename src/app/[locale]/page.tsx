@@ -40,7 +40,7 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row justify-center gap-6">
             <Link 
               href="/contact" 
-              className="group relative inline-flex items-center justify-between rounded-full bg-white text-brand-navy pl-8 pr-2 py-2 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:scale-[0.98]"
+              className="group relative inline-flex items-center justify-between rounded-full bg-white dark:bg-[#0F172A] text-brand-navy dark:text-white pl-8 pr-2 py-2 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:scale-[0.98]"
             >
               <span className="font-medium mr-6 text-sm">{tCommon('requestConsultation')}</span>
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-navy/5 transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105 group-hover:bg-brand-navy/10">

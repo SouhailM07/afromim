@@ -1,48 +1,80 @@
 {
   "common": {
     "home": "Accueil",
-    "about": "À propos",
+    "about": "\u00c0 propos",
     "services": "Services",
     "international": "International",
     "contact": "Contact",
     "requestConsultation": "Demander une consultation",
-    "viewServices": "Découvrir nos services",
+    "viewServices": "D\u00e9couvrir nos services",
     "learnMore": "En savoir plus",
     "allServices": "Voir tous les services"
   },
   "home": {
-    "heroEyebrow": "Bureau d'affaires & développement commercial",
-    "heroHeadline": "Votre partenaire pour développer vos opportunités en Algérie",
-    "heroDescription": "Afromim accompagne les entreprises, investisseurs et partenaires dans leurs projets de développement, de représentation et de mise en relation en Algérie.",
-    "trustTitle": "Créer des connexions. Identifier des opportunités. Développer des activités.",
+    "heroEyebrow": "Bureau d'affaires & d\u00e9veloppement commercial",
+    "heroHeadline": "Votre partenaire pour d\u00e9velopper vos opportunit\u00e9s en Alg\u00e9rie",
+    "heroDescription": "Afromim accompagne les entreprises, investisseurs et partenaires dans leurs projets de d\u00e9veloppement, de repr\u00e9sentation et de mise en relation en Alg\u00e9rie.",
+    "trustTitle": "Cr\u00e9er des connexions. Identifier des opportunit\u00e9s. D\u00e9velopper des activit\u00e9s.",
     "trustItems": [
       {
         "title": "Expertise locale",
-        "description": "Une compréhension du marché et de l'environnement économique algérien."
+        "description": "Une compr\u00e9hension du march\u00e9 et de l'environnement \u00e9conomique alg\u00e9rien."
       },
       {
-        "title": "Réseau professionnel",
+        "title": "R\u00e9seau professionnel",
         "description": "Mise en relation avec des partenaires, fournisseurs et acteurs pertinents."
       },
       {
         "title": "Accompagnement",
-        "description": "Un accompagnement adapté aux besoins de chaque projet."
+        "description": "Un accompagnement adapt\u00e9 aux besoins de chaque projet."
       }
     ],
     "servicesEyebrow": "Nos expertises",
-    "servicesTitle": "Des solutions pour transformer les opportunités en relations commerciales.",
+    "servicesTitle": "Des solutions pour transformer les opportunit\u00e9s en relations commerciales.",
     "internationalEyebrow": "International Business",
-    "internationalTitle": "Vous souhaitez développer votre activité en Algérie ?",
-    "internationalDescription": "Afromim accompagne les entreprises étrangères dans leur compréhension du marché algérien et leur recherche de partenaires et d'opportunités.",
+    "internationalTitle": "Vous souhaitez d\u00e9velopper votre activit\u00e9 en Alg\u00e9rie ?",
+    "internationalDescription": "Afromim accompagne les entreprises \u00e9trang\u00e8res dans leur compr\u00e9hension du march\u00e9 alg\u00e9rien et leur recherche de partenaires et d'opportunit\u00e9s.",
     "internationalCta": "Parler de votre projet",
-    "algeriaEyebrow": "Algérie",
-    "algeriaTitle": "Un marché. Des opportunités. Un réseau local.",
-    "algeriaDescription": "Présenter l'Algérie comme un marché à explorer tout en positionnant Afromim comme un interlocuteur local capable de faciliter les premières connexions.",
+    "algeriaEyebrow": "Alg\u00e9rie",
+    "algeriaTitle": "Un march\u00e9. Des opportunit\u00e9s. Un r\u00e9seau local.",
+    "algeriaDescription": "Pr\u00e9senter l'Alg\u00e9rie comme un march\u00e9 \u00e0 explorer tout en positionnant Afromim comme un interlocuteur local capable de faciliter les premi\u00e8res connexions.",
     "algeriaCta": "Explorer nos services",
     "whyAfromimTitle": "Pourquoi travailler avec Afromim ?",
     "processTitle": "Comment nous vous accompagnons",
     "ctaTitle": "Parlons de votre prochain projet.",
-    "ctaDescription": "Vous recherchez un partenaire, une opportunité ou souhaitez développer votre activité en Algérie ? Contactez Afromim.",
+    "ctaDescription": "Vous recherchez un partenaire, une opportunit\u00e9 ou souhaitez d\u00e9velopper votre activit\u00e9 en Alg\u00e9rie ? Contactez Afromim.",
     "whatsappCta": "Nous contacter sur WhatsApp"
+  },
+  "contact": {
+    "errors": {
+      "nameMin": "Le nom doit comporter au moins 2 caract\u00e8res",
+      "invalidEmail": "Adresse email invalide",
+      "invalidPhone": "Num\u00e9ro de t\u00e9l\u00e9phone invalide",
+      "countryRequired": "Le pays est requis",
+      "projectTypeRequired": "Veuillez s\u00e9lectionner un type de projet",
+      "messageMin": "Le message doit comporter au moins 10 caract\u00e8res"
+    },
+    "form": {
+      "name": "Nom / Pr\u00e9nom *",
+      "company": "Entreprise",
+      "email": "Email *",
+      "phone": "T\u00e9l\u00e9phone *",
+      "country": "Pays *",
+      "projectType": "Type de projet *",
+      "message": "Message *",
+      "submit": "Envoyer le message",
+      "submitting": "Envoi en cours...",
+      "successTitle": "Message envoy\u00e9",
+      "successMessage": "Nous vous remercions pour votre message. Notre \u00e9quipe vous contactera dans les plus brefs d\u00e9lais.",
+      "selectPlaceholder": "S\u00e9lectionner...",
+      "options": {
+        "consulting": "Conseil",
+        "market-study": "\u00c9tude de march\u00e9",
+        "partner-search": "Recherche de partenaire",
+        "commercial-rep": "Repr\u00e9sentation commerciale",
+        "algeria-dev": "D\u00e9veloppement en Alg\u00e9rie",
+        "other": "Autre"
+      }
+    }
   }
 }

@@ -10,9 +10,14 @@ export function Footer() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="md:col-span-1">
-            <Link href="/" className="inline-block mb-6">
-              <span className="font-serif text-3xl font-bold text-white">
-                Afromim<span className="text-brand-gold">.</span>
+            <Link href="/" className="inline-flex items-center gap-3 mb-6 group">
+              <img 
+                src="/afromim-icon.png" 
+                alt="Afromim Icon" 
+                className="h-10 w-auto invert transition-transform duration-500 group-hover:scale-105" 
+              />
+              <span className="font-sans font-bold text-xl tracking-[0.2em] text-white uppercase">
+                Afromim
               </span>
             </Link>
             <p className="text-brand-gray-light/80 text-sm leading-relaxed mb-6">

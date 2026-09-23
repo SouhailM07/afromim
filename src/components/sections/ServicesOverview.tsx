@@ -32,18 +32,18 @@ export function ServicesOverview() {
   ];
 
   return (
-    <section className="py-32 bg-white">
+    <section className="py-32 bg-white dark:bg-[#0F172A]">
       <div className="container mx-auto px-4 md:px-6 max-w-7xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-6">
           <div className="max-w-2xl">
-            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-brand-navy tracking-tight">
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-brand-navy dark:text-white tracking-tight">
               Expertise &<br /> Domaines d'intervention
             </h2>
           </div>
           <div>
             <Link 
               href="/services"
-              className="group relative inline-flex items-center justify-between rounded-full bg-white text-brand-navy border border-brand-navy/10 pl-6 pr-2 py-2 hover:bg-brand-gray-light transition-all"
+              className="group relative inline-flex items-center justify-between rounded-full bg-white dark:bg-[#0F172A] text-brand-navy dark:text-white border border-brand-navy/10 dark:border-white/10 pl-6 pr-2 py-2 hover:bg-brand-gray-light transition-all"
             >
               <span className="font-medium mr-4 text-sm">{tCommon('allServices')}</span>
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-navy/5 group-hover:bg-brand-navy/10 transition-colors">
@@ -58,17 +58,17 @@ export function ServicesOverview() {
         {/* Asymmetrical Bento Grid with Doppelrand Architecture */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
           {/* Card 1: Large Span */}
-          <div className="md:col-span-8 group relative bg-black/[0.03] p-1.5 rounded-[2rem] ring-1 ring-black/5">
-            <Link href={`/services/${services[0].slug}`} className="block h-full bg-white rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
+          <div className="md:col-span-8 group relative bg-black/[0.03] dark:bg-white/[0.03] p-1.5 rounded-[2rem] ring-1 ring-black/5 dark:ring-white/5">
+            <Link href={`/services/${services[0].slug}`} className="block h-full bg-white dark:bg-[#0F172A] rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
               <div className="flex flex-col h-full justify-between min-h-[300px]">
-                <div className="w-12 h-12 rounded-full border border-brand-navy/10 flex items-center justify-center text-brand-navy mb-8">
+                <div className="w-12 h-12 rounded-full border border-brand-navy/10 dark:border-white/10 flex items-center justify-center text-brand-navy dark:text-white mb-8">
                   <span className="font-serif italic font-bold">01</span>
                 </div>
                 <div>
-                  <h3 className="font-serif text-3xl font-bold text-brand-navy mb-4">
+                  <h3 className="font-serif text-3xl font-bold text-brand-navy dark:text-white mb-4">
                     {services[0].title}
                   </h3>
-                  <p className="text-brand-gray text-lg max-w-md leading-relaxed">
+                  <p className="text-brand-gray dark:text-white/70 text-lg max-w-md leading-relaxed">
                     {services[0].description}
                   </p>
                 </div>
@@ -77,7 +77,7 @@ export function ServicesOverview() {
           </div>
 
           {/* Card 2: Small Span */}
-          <div className="md:col-span-4 group relative bg-black/[0.03] p-1.5 rounded-[2rem] ring-1 ring-black/5">
+          <div className="md:col-span-4 group relative bg-black/[0.03] dark:bg-white/[0.03] p-1.5 rounded-[2rem] ring-1 ring-black/5 dark:ring-white/5">
             <Link href={`/services/${services[1].slug}`} className="block h-full bg-brand-navy text-white rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
               <div className="flex flex-col h-full justify-between min-h-[300px]">
                 <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white mb-8">
@@ -96,17 +96,17 @@ export function ServicesOverview() {
           </div>
 
           {/* Card 3: Small Span */}
-          <div className="md:col-span-5 group relative bg-[#FDFBF7] p-1.5 rounded-[2rem] ring-1 ring-black/5">
-            <Link href={`/services/${services[2].slug}`} className="block h-full bg-white rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
+          <div className="md:col-span-5 group relative bg-[#FDFBF7] dark:bg-[#0B1120] p-1.5 rounded-[2rem] ring-1 ring-black/5 dark:ring-white/5">
+            <Link href={`/services/${services[2].slug}`} className="block h-full bg-white dark:bg-[#0F172A] rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
               <div className="flex flex-col h-full justify-between min-h-[300px]">
-                <div className="w-12 h-12 rounded-full border border-brand-navy/10 flex items-center justify-center text-brand-navy mb-8">
+                <div className="w-12 h-12 rounded-full border border-brand-navy/10 dark:border-white/10 flex items-center justify-center text-brand-navy dark:text-white mb-8">
                   <span className="font-serif italic font-bold">03</span>
                 </div>
                 <div>
-                  <h3 className="font-serif text-2xl font-bold text-brand-navy mb-4">
+                  <h3 className="font-serif text-2xl font-bold text-brand-navy dark:text-white mb-4">
                     {services[2].title}
                   </h3>
-                  <p className="text-brand-gray leading-relaxed">
+                  <p className="text-brand-gray dark:text-white/70 leading-relaxed">
                     {services[2].description}
                   </p>
                 </div>
@@ -115,17 +115,17 @@ export function ServicesOverview() {
           </div>
 
           {/* Card 4: Large Span */}
-          <div className="md:col-span-7 group relative bg-black/[0.03] p-1.5 rounded-[2rem] ring-1 ring-black/5">
-            <Link href={`/services/${services[3].slug}`} className="block h-full bg-white rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
+          <div className="md:col-span-7 group relative bg-black/[0.03] dark:bg-white/[0.03] p-1.5 rounded-[2rem] ring-1 ring-black/5 dark:ring-white/5">
+            <Link href={`/services/${services[3].slug}`} className="block h-full bg-white dark:bg-[#0F172A] rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
               <div className="flex flex-col h-full justify-between min-h-[300px]">
-                <div className="w-12 h-12 rounded-full border border-brand-navy/10 flex items-center justify-center text-brand-navy mb-8">
+                <div className="w-12 h-12 rounded-full border border-brand-navy/10 dark:border-white/10 flex items-center justify-center text-brand-navy dark:text-white mb-8">
                   <span className="font-serif italic font-bold">04</span>
                 </div>
                 <div>
-                  <h3 className="font-serif text-3xl font-bold text-brand-navy mb-4">
+                  <h3 className="font-serif text-3xl font-bold text-brand-navy dark:text-white mb-4">
                     {services[3].title}
                   </h3>
-                  <p className="text-brand-gray text-lg max-w-md leading-relaxed">
+                  <p className="text-brand-gray dark:text-white/70 text-lg max-w-md leading-relaxed">
                     {services[3].description}
                   </p>
                 </div>

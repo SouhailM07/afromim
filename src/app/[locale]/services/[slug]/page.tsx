@@ -22,10 +22,10 @@ export default async function ServicePage({
   return (
     <div className="py-24">
       <div className="container mx-auto px-4">
-        <h1 className="font-serif text-4xl md:text-5xl font-bold text-brand-navy mb-6 capitalize">
+        <h1 className="font-serif text-4xl md:text-5xl font-bold text-brand-navy dark:text-white mb-6 capitalize">
           {slug.replace('-', ' ')}
         </h1>
-        <div className="prose prose-lg max-w-3xl text-brand-gray mb-12">
+        <div className="prose prose-lg max-w-3xl text-brand-gray dark:text-white/70 mb-12">
           <p>
             This is a placeholder for the {slug} service. 
             The content will be translated according to the active locale.

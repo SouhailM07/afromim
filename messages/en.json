@@ -44,5 +44,37 @@
     "ctaTitle": "Let's talk about your next project.",
     "ctaDescription": "Looking for a partner, an opportunity, or want to develop your business in Algeria? Contact Afromim.",
     "whatsappCta": "Contact us on WhatsApp"
+  },
+  "contact": {
+    "errors": {
+      "nameMin": "Name must be at least 2 characters",
+      "invalidEmail": "Invalid email address",
+      "invalidPhone": "Invalid phone number",
+      "countryRequired": "Country is required",
+      "projectTypeRequired": "Please select a project type",
+      "messageMin": "Message must be at least 10 characters"
+    },
+    "form": {
+      "name": "Full Name *",
+      "company": "Company",
+      "email": "Email *",
+      "phone": "Phone *",
+      "country": "Country *",
+      "projectType": "Project Type *",
+      "message": "Message *",
+      "submit": "Send Message",
+      "submitting": "Sending...",
+      "successTitle": "Message Sent",
+      "successMessage": "Thank you for your message. Our team will contact you shortly.",
+      "selectPlaceholder": "Select...",
+      "options": {
+        "consulting": "Consulting",
+        "market-study": "Market Study",
+        "partner-search": "Partner Search",
+        "commercial-rep": "Commercial Representation",
+        "algeria-dev": "Development in Algeria",
+        "other": "Other"
+      }
+    }
   }
 }

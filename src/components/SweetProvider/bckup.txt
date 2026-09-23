@@ -1,0 +1,609 @@
+'use client'
+import { useState, useEffect, useCallback, useRef, createContext, useContext } from "react";
+
+// ─── Design tokens ───────────────────────────────────────────────────────────
+const tokens = {
+  colors: {
+    success: { bg: "#f0fdf4", border: "#bbf7d0", icon: "#16a34a", btn: "#16a34a", btnHover: "#15803d" },
+    error:   { bg: "#fef2f2", border: "#fecaca", icon: "#dc2626", btn: "#dc2626", btnHover: "#b91c1c" },
+    warning: { bg: "#fffbeb", border: "#fde68a", icon: "#d97706", btn: "#d97706", btnHover: "#b45309" },
+    info:    { bg: "#eff6ff", border: "#bfdbfe", icon: "#2563eb", btn: "#2563eb", btnHover: "#1d4ed8" },
+    question:{ bg: "#faf5ff", border: "#e9d5ff", icon: "#7c3aed", btn: "#7c3aed", btnHover: "#6d28d9" },
+    default: { bg: "#f9fafb", border: "#e5e7eb", icon: "#374151", btn: "#111827", btnHover: "#374151" },
+  },
+};
+
+// ─── SVG Icons ────────────────────────────────────────────────────────────────
+const icons = {
+  success: (color) => (
+    <svg viewBox="0 0 52 52" fill="none" style={{ width: 56, height: 56 }}>
+      <circle cx="26" cy="26" r="25" stroke={color} strokeWidth="2" fill="none" style={{ animation: "scaleIn 0.3s ease" }} />
+      <path d="M14 26l9 9 15-15" stroke={color} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"
+        style={{ strokeDasharray: 40, strokeDashoffset: 0, animation: "drawCheck 0.4s ease 0.2s both" }} />
+    </svg>
+  ),
+  error: (color) => (
+    <svg viewBox="0 0 52 52" fill="none" style={{ width: 56, height: 56 }}>
+      <circle cx="26" cy="26" r="25" stroke={color} strokeWidth="2" fill="none" />
+      <path d="M17 17l18 18M35 17l-18 18" stroke={color} strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  ),
+  warning: (color) => (
+    <svg viewBox="0 0 52 52" fill="none" style={{ width: 56, height: 56 }}>
+      <path d="M26 4L49 46H3L26 4z" stroke={color} strokeWidth="2" fill="none" strokeLinejoin="round" />
+      <path d="M26 20v12" stroke={color} strokeWidth="3" strokeLinecap="round" />
+      <circle cx="26" cy="38" r="1.5" fill={color} />
+    </svg>
+  ),
+  info: (color) => (
+    <svg viewBox="0 0 52 52" fill="none" style={{ width: 56, height: 56 }}>
+      <circle cx="26" cy="26" r="25" stroke={color} strokeWidth="2" fill="none" />
+      <path d="M26 24v12" stroke={color} strokeWidth="3" strokeLinecap="round" />
+      <circle cx="26" cy="17" r="1.5" fill={color} />
+    </svg>
+  ),
+  question: (color) => (
+    <svg viewBox="0 0 52 52" fill="none" style={{ width: 56, height: 56 }}>
+      <circle cx="26" cy="26" r="25" stroke={color} strokeWidth="2" fill="none" />
+      <path d="M20 20c0-3.3 2.7-6 6-6s6 2.7 6 6c0 4-6 5-6 9" stroke={color} strokeWidth="3" strokeLinecap="round" />
+      <circle cx="26" cy="38" r="1.5" fill={color} />
+    </svg>
+  ),
+};
+
+const toastIcons = {
+  success: (c) => <svg viewBox="0 0 20 20" fill={c} width="16" height="16"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" /></svg>,
+  error:   (c) => <svg viewBox="0 0 20 20" fill={c} width="16" height="16"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" /></svg>,
+  warning: (c) => <svg viewBox="0 0 20 20" fill={c} width="16" height="16"><path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" /></svg>,
+  info:    (c) => <svg viewBox="0 0 20 20" fill={c} width="16" height="16"><path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" /></svg>,
+};
+
+// ─── Context ──────────────────────────────────────────────────────────────────
+const DialogCtx:any = createContext(null);
+const ToastCtx:any  = createContext(null);
+
+// ─── Provider ─────────────────────────────────────────────────────────────────
+export default function SweetProvider({ children }) {
+  const [dialogs, setDialogs]:any = useState([]);
+  const [toasts,  setToasts]:any  = useState([]);
+
+  const openDialog = useCallback((opts) =>
+    new Promise((resolve) => {
+      setDialogs((d) => [...d, { ...opts, id: Date.now() + Math.random(), resolve }]);
+    }), []);
+
+  const closeDialog = useCallback((id, value) => {
+    setDialogs((d) => d.map((x) => x.id === id ? { ...x, closing: true } : x));
+    setTimeout(() => {
+      setDialogs((d) => {
+        const found = d.find((x) => x.id === id);
+        if (found) found.resolve(value);
+        return d.filter((x) => x.id !== id);
+      });
+    }, 220);
+  }, []);
+
+  const addToast = useCallback((opts) => {
+    const id = Date.now() + Math.random();
+    setToasts((t) => [...t, { ...opts, id }]);
+    setTimeout(() => setToasts((t) => t.map((x) => x.id === id ? { ...x, leaving: true } : x)), (opts.duration ?? 3000) - 300);
+    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), opts.duration ?? 3000);
+    return id;
+  }, []);
+
+  return (
+    <DialogCtx.Provider value={{ openDialog }}>
+      <ToastCtx.Provider value={{ addToast }}>
+        {children}
+        {dialogs.map((d) => (
+          <DialogModal key={d.id} opts={d} onClose={(v) => closeDialog(d.id, v)} />
+        ))}
+        <ToastContainer toasts={toasts} onDismiss={(id) =>
+          setToasts((t) => t.filter((x) => x.id !== id))} />
+      </ToastCtx.Provider>
+    </DialogCtx.Provider>
+  );
+}
+
+// ─── Dialog Modal ─────────────────────────────────────────────────────────────
+function DialogModal({ opts, onClose }) {
+  const {
+    type = "default", title, text, icon, html,
+    confirmButtonText = "OK", cancelButtonText = "Cancel",
+    showCancelButton = false, showConfirmButton = true,
+    confirmButtonColor, cancelButtonColor,
+    input, inputLabel, inputPlaceholder, inputValue = "",
+    timer, closing,
+  } = opts;
+
+  const [inputVal, setInputVal] = useState(inputValue);
+  const [progress, setProgress] = useState(100);
+  const inputRef = useRef(null);
+  const palette   = tokens.colors[icon || type] || tokens.colors.default;
+  const iconColor = confirmButtonColor || palette.icon;
+  const btnColor  = confirmButtonColor || palette.btn;
+  const btnHover  = palette.btnHover;
+
+  useEffect(() => { if (input && inputRef.current) inputRef.current.focus(); }, [input]);
+
+  useEffect(() => {
+    if (!timer) return;
+    const start = Date.now();
+    const tick = setInterval(() => {
+      const elapsed = Date.now() - start;
+      const pct = Math.max(0, 100 - (elapsed / timer) * 100);
+      setProgress(pct);
+      if (pct <= 0) { clearInterval(tick); onClose(undefined); }
+    }, 50);
+    return () => clearInterval(tick);
+  }, [timer]);
+
+  const handleKey = (e) => { if (e.key === "Enter") onClose(input ? inputVal : true); if (e.key === "Escape") onClose(false); };
+  useEffect(() => { window.addEventListener("keydown", handleKey); return () => window.removeEventListener("keydown", handleKey); });
+
+  return (
+    <div style={{
+      position: "fixed", inset: 0, zIndex: 9999,
+      display: "flex", alignItems: "center", justifyContent: "center",
+      padding: "16px",
+      background: closing ? "rgba(0,0,0,0)" : "rgba(0,0,0,0.45)",
+      backdropFilter: closing ? "none" : "blur(2px)",
+      transition: "background 0.22s ease, backdrop-filter 0.22s ease",
+    }}
+      onClick={(e) => e.target === e.currentTarget && onClose(false)}
+    >
+      <div style={{
+        background: "#fff",
+        borderRadius: 16,
+        boxShadow: "0 25px 60px rgba(0,0,0,0.18), 0 8px 20px rgba(0,0,0,0.1)",
+        maxWidth: 440,
+        width: "100%",
+        overflow: "hidden",
+        animation: closing ? "sweetOut 0.22s ease forwards" : "sweetIn 0.28s cubic-bezier(0.34,1.56,0.64,1) forwards",
+        position: "relative",
+      }}>
+        {/* Timer bar */}
+        {timer && (
+          <div style={{ height: 4, background: "#f3f4f6", position: "absolute", top: 0, left: 0, right: 0 }}>
+            <div style={{ height: "100%", width: `${progress}%`, background: btnColor, transition: "width 0.05s linear", borderRadius: 2 }} />
+          </div>
+        )}
+
+        {/* Icon area */}
+        {(icon || type !== "default") && (
+          <div style={{
+            background: palette.bg,
+            borderBottom: `1px solid ${palette.border}`,
+            display: "flex", justifyContent: "center", alignItems: "center",
+            padding: "32px 24px 24px",
+          }}>
+            {icons[icon || type]?.(iconColor)}
+          </div>
+        )}
+
+        {/* Body */}
+        <div style={{ padding: "28px 32px 8px", textAlign: "center" }}>
+          {title && (
+            <h2 style={{
+              margin: "0 0 10px", fontSize: 22, fontWeight: 700,
+              color: "#111827", lineHeight: 1.3,
+              fontFamily: "system-ui, -apple-system, sans-serif",
+            }}>{title}</h2>
+          )}
+          {text && (
+            <p style={{ margin: "0 0 8px", fontSize: 15, color: "#6b7280", lineHeight: 1.6, fontFamily: "system-ui, sans-serif" }}>
+              {text}
+            </p>
+          )}
+          {html && (
+            <div style={{ fontSize: 15, color: "#6b7280", lineHeight: 1.6 }} dangerouslySetInnerHTML={{ __html: html }} />
+          )}
+          {input && (
+            <div style={{ marginTop: 18, textAlign: "left" }}>
+              {inputLabel && (
+                <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6, fontFamily: "system-ui, sans-serif" }}>
+                  {inputLabel}
+                </label>
+              )}
+              {input === "textarea" ? (
+                <textarea
+                  ref={inputRef}
+                  value={inputVal}
+                  onChange={(e) => setInputVal(e.target.value)}
+                  placeholder={inputPlaceholder}
+                  rows={4}
+                  style={{
+                    width: "100%", padding: "10px 14px", borderRadius: 8,
+                    border: "1.5px solid #d1d5db", fontSize: 15, color: "#111827",
+                    fontFamily: "system-ui, sans-serif", resize: "vertical",
+                    outline: "none", boxSizing: "border-box",
+                    transition: "border-color 0.15s",
+                  }}
+                  onFocus={(e) => e.target.style.borderColor = btnColor}
+                  onBlur={(e) => e.target.style.borderColor = "#d1d5db"}
+                />
+              ) : (
+                <input
+                  ref={inputRef}
+                  type={input}
+                  value={inputVal}
+                  onChange={(e) => setInputVal(e.target.value)}
+                  placeholder={inputPlaceholder}
+                  style={{
+                    width: "100%", padding: "10px 14px", borderRadius: 8,
+                    border: "1.5px solid #d1d5db", fontSize: 15, color: "#111827",
+                    fontFamily: "system-ui, sans-serif", outline: "none",
+                    boxSizing: "border-box", transition: "border-color 0.15s",
+                  }}
+                  onFocus={(e) => e.target.style.borderColor = btnColor}
+                  onBlur={(e) => e.target.style.borderColor = "#d1d5db"}
+                />
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Buttons */}
+        <div style={{ padding: "20px 32px 28px", display: "flex", gap: 10, justifyContent: "center" }}>
+          {showCancelButton && (
+            <button
+              onClick={() => onClose(false)}
+              style={{
+                flex: 1, padding: "10px 20px", borderRadius: 8, border: "1.5px solid #e5e7eb",
+                background: "#fff", color: "#374151", fontSize: 15, fontWeight: 600,
+                cursor: "pointer", fontFamily: "system-ui, sans-serif",
+                transition: "all 0.15s", outline: "none",
+              }}
+              onMouseEnter={(e) => { e.target.style.background = "#f9fafb"; e.target.style.borderColor = "#d1d5db"; }}
+              onMouseLeave={(e) => { e.target.style.background = "#fff"; e.target.style.borderColor = "#e5e7eb"; }}
+            >
+              {cancelButtonText}
+            </button>
+          )}
+          {showConfirmButton && (
+            <button
+              onClick={() => onClose(input ? inputVal : true)}
+              style={{
+                flex: 1, padding: "10px 20px", borderRadius: 8, border: "none",
+                background: btnColor, color: "#fff", fontSize: 15, fontWeight: 600,
+                cursor: "pointer", fontFamily: "system-ui, sans-serif",
+                transition: "all 0.15s", outline: "none",
+                boxShadow: `0 2px 8px ${btnColor}55`,
+              }}
+              onMouseEnter={(e) => { e.target.style.background = btnHover; e.target.style.transform = "translateY(-1px)"; }}
+              onMouseLeave={(e) => { e.target.style.background = btnColor; e.target.style.transform = "translateY(0)"; }}
+            >
+              {confirmButtonText}
+            </button>
+          )}
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes sweetIn {
+          from { opacity: 0; transform: scale(0.85) translateY(10px); }
+          to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes sweetOut {
+          from { opacity: 1; transform: scale(1); }
+          to   { opacity: 0; transform: scale(0.9); }
+        }
+        @keyframes scaleIn {
+          from { stroke-dashoffset: 160; opacity: 0; }
+          to   { stroke-dashoffset: 0;   opacity: 1; }
+        }
+        @keyframes drawCheck {
+          from { stroke-dashoffset: 40; }
+          to   { stroke-dashoffset: 0; }
+        }
+        @keyframes toastSlide {
+          from { opacity: 0; transform: translateX(100%); }
+          to   { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes toastLeave {
+          from { opacity: 1; transform: translateX(0); max-height: 80px; margin-bottom: 8px; }
+          to   { opacity: 0; transform: translateX(100%); max-height: 0; margin-bottom: 0; }
+        }
+      `}</style>
+    </div>
+  );
+}
+
+// ─── Toast Container ──────────────────────────────────────────────────────────
+function ToastContainer({ toasts, onDismiss }) {
+  return (
+    <div style={{
+      position: "fixed", bottom: 20, right: 20, zIndex: 10000,
+      display: "flex", flexDirection: "column", gap: 8, maxWidth: 360,
+    }}>
+      {toasts.map((t) => {
+        const palette = tokens.colors[t.icon || t.type] || tokens.colors.default;
+        return (
+          <div key={t.id} style={{
+            display: "flex", alignItems: "flex-start", gap: 12,
+            background: "#fff", borderRadius: 12, padding: "14px 16px",
+            boxShadow: "0 8px 30px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08)",
+            borderLeft: `4px solid ${palette.icon}`,
+            animation: t.leaving ? "toastLeave 0.3s ease forwards" : "toastSlide 0.3s cubic-bezier(0.34,1.4,0.64,1) forwards",
+            cursor: "pointer", fontFamily: "system-ui, sans-serif",
+          }} onClick={() => onDismiss(t.id)}>
+            <div style={{ marginTop: 1, flexShrink: 0 }}>
+              {toastIcons[t.icon || t.type]?.(palette.icon)}
+            </div>
+            <div style={{ flex: 1 }}>
+              {t.title && <p style={{ margin: "0 0 2px", fontSize: 14, fontWeight: 700, color: "#111827" }}>{t.title}</p>}
+              {t.text  && <p style={{ margin: 0, fontSize: 13, color: "#6b7280", lineHeight: 1.5 }}>{t.text}</p>}
+            </div>
+            <button onClick={(e) => { e.stopPropagation(); onDismiss(t.id); }}
+              style={{ background: "none", border: "none", color: "#9ca3af", cursor: "pointer", fontSize: 18, padding: 0, lineHeight: 1, marginTop: -2 }}>
+              ×
+            </button>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ─── Hooks ────────────────────────────────────────────────────────────────────
+export function useSweet() {
+  const { openDialog } = useContext(DialogCtx);
+  const { addToast }   = useContext(ToastCtx);
+
+  return {
+    fire: (opts) => openDialog(opts),
+    alert: (title, text, icon = "info") => openDialog({ title, text, icon }),
+    confirm: (title, text, icon = "question") =>
+      openDialog({ title, text, icon, showCancelButton: true, confirmButtonText: "Yes", cancelButtonText: "Cancel" }),
+    prompt: (title, inputLabel, inputPlaceholder = "") =>
+      openDialog({ title, icon: "info", input: "text", inputLabel, inputPlaceholder, showCancelButton: true, confirmButtonText: "Submit" }),
+    success: (title, text, opts = {}) => openDialog({ title, text, icon: "success", ...opts }),
+    error:   (title, text, opts = {}) => openDialog({ title, text, icon: "error", ...opts }),
+    warning: (title, text, opts = {}) => openDialog({ title, text, icon: "warning", showCancelButton: true, ...opts }),
+    toast: (title, text, icon = "info", duration = 3500) => addToast({ title, text, icon, duration }),
+  };
+}
+
+// ─── Demo App ─────────────────────────────────────────────────────────────────
+function Demo() {
+  const swal = useSweet();
+  const [log, setLog] = useState([]);
+
+  const addLog = (msg) => setLog((l) => [{ msg, id: Date.now() }, ...l].slice(0, 6));
+
+  const demos = [
+    {
+      label: "Success", color: "#16a34a", bg: "#f0fdf4", border: "#bbf7d0",
+      action: async () => {
+        await swal.success("Great job!", "Your file has been saved successfully.");
+        addLog("✅ Success dialog closed");
+      },
+    },
+    {
+      label: "Error", color: "#dc2626", bg: "#fef2f2", border: "#fecaca",
+      action: async () => {
+        await swal.error("Oops!", "Something went wrong. Please try again.");
+        addLog("❌ Error dialog closed");
+      },
+    },
+    {
+      label: "Warning", color: "#d97706", bg: "#fffbeb", border: "#fde68a",
+      action: async () => {
+        const result = await swal.warning("Are you sure?", "This action might have consequences.");
+        addLog(result ? "⚠️ Warning confirmed" : "⚠️ Warning cancelled");
+      },
+    },
+    {
+      label: "Question", color: "#7c3aed", bg: "#faf5ff", border: "#e9d5ff",
+      action: async () => {
+        const result = await swal.confirm("Delete this item?", "You won't be able to revert this!", "question");
+        addLog(result ? "❓ Confirmed deletion" : "❓ Deletion cancelled");
+      },
+    },
+    {
+      label: "Input Prompt", color: "#2563eb", bg: "#eff6ff", border: "#bfdbfe",
+      action: async () => {
+        const name = await swal.prompt("What's your name?", "Full name", "e.g. Jane Smith");
+        addLog(name ? `📝 Got input: "${name}"` : "📝 Prompt cancelled");
+      },
+    },
+    {
+      label: "Auto-close (3s)", color: "#059669", bg: "#ecfdf5", border: "#a7f3d0",
+      action: async () => {
+        await swal.fire({ title: "Auto closing!", text: "This dialog will close in 3 seconds.", icon: "info", timer: 3000, showConfirmButton: false });
+        addLog("⏱ Auto-close finished");
+      },
+    },
+    {
+      label: "HTML Content", color: "#0891b2", bg: "#ecfeff", border: "#a5f3fc",
+      action: async () => {
+        await swal.fire({
+          title: "Styled HTML",
+          html: `<p style="color:#6b7280">You can use <strong style="color:#111">bold</strong>, <em>italic</em>, and even <span style="color:#7c3aed;font-weight:600">colored text</span> in your dialogs.</p>`,
+          icon: "info",
+        });
+        addLog("🎨 HTML dialog closed");
+      },
+    },
+    {
+      label: "Textarea", color: "#be185d", bg: "#fdf2f8", border: "#f9a8d4",
+      action: async () => {
+        const msg = await swal.fire({
+          title: "Leave a message", icon: "question",
+          input: "textarea", inputLabel: "Your message",
+          inputPlaceholder: "Type something...",
+          showCancelButton: true, confirmButtonText: "Send",
+          confirmButtonColor: "#be185d",
+        });
+        addLog(msg ? `💬 Message: "${String(msg).slice(0, 30)}…"` : "💬 Textarea cancelled");
+      },
+    },
+    {
+      label: "Toast: Success", color: "#16a34a", bg: "#f0fdf4", border: "#bbf7d0",
+      action: () => {
+        swal.toast("Changes saved!", "Your profile has been updated.", "success");
+        addLog("🔔 Toast shown");
+      },
+    },
+    {
+      label: "Toast: Error", color: "#dc2626", bg: "#fef2f2", border: "#fecaca",
+      action: () => {
+        swal.toast("Upload failed", "Please check your file and try again.", "error", 4000);
+        addLog("🔔 Error toast shown");
+      },
+    },
+    {
+      label: "Danger Confirm", color: "#dc2626", bg: "#fef2f2", border: "#fecaca",
+      action: async () => {
+        const ok = await swal.fire({
+          title: "Delete account?", icon: "error",
+          text: "This is permanent and cannot be undone.",
+          showCancelButton: true,
+          confirmButtonText: "Yes, delete it",
+          cancelButtonText: "Keep it",
+          confirmButtonColor: "#dc2626",
+        });
+        addLog(ok ? "💀 Account deleted" : "👍 Account kept");
+      },
+    },
+    {
+      label: "Chained Steps", color: "#7c3aed", bg: "#faf5ff", border: "#e9d5ff",
+      action: async () => {
+        const name = await swal.prompt("Step 1 of 2", "Enter your email", "you@example.com");
+        if (!name) return addLog("🔗 Chain cancelled at step 1");
+        const ok = await swal.confirm("Step 2 of 2", `Confirm email: ${name}?`);
+        addLog(ok ? `🔗 Chain done: ${name}` : "🔗 Chain cancelled at step 2");
+      },
+    },
+  ];
+
+  return (
+    <div style={{
+      minHeight: "100vh",
+      background: "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)",
+      fontFamily: "system-ui, -apple-system, sans-serif",
+      padding: "40px 24px",
+    }}>
+      {/* Header */}
+      <div style={{ maxWidth: 700, margin: "0 auto 40px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 12 }}>
+          <div style={{
+            width: 44, height: 44, borderRadius: 12,
+            background: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)",
+            display: "flex", alignItems: "center", justifyContent: "center",
+          }}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="white"/>
+            </svg>
+          </div>
+          <div>
+            <h1 style={{ margin: 0, fontSize: 28, fontWeight: 800, color: "#111827", letterSpacing: "-0.5px" }}>
+              SweetDialog
+            </h1>
+            <p style={{ margin: 0, fontSize: 13, color: "#9ca3af", fontWeight: 500 }}>
+              SweetAlert2-style dialogs · Built with shadcn/ui primitives
+            </p>
+          </div>
+        </div>
+        <div style={{
+          background: "#fff", border: "1px solid #e5e7eb", borderRadius: 10,
+          padding: "10px 16px", display: "inline-flex", alignItems: "center", gap: 8,
+        }}>
+          <code style={{ fontSize: 13, color: "#6d28d9", background: "#f5f3ff", padding: "2px 8px", borderRadius: 4 }}>
+            const swal = useSweet()
+          </code>
+          <span style={{ fontSize: 13, color: "#6b7280" }}>→ fire, confirm, prompt, toast &amp; more</span>
+        </div>
+      </div>
+
+      {/* Grid */}
+      <div style={{
+        maxWidth: 700, margin: "0 auto",
+        display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 10,
+      }}>
+        {demos.map((d) => (
+          <button key={d.label} onClick={d.action}
+            style={{
+              padding: "14px 18px", borderRadius: 12,
+              border: `1.5px solid ${d.border}`,
+              background: d.bg, color: d.color,
+              fontSize: 14, fontWeight: 700, cursor: "pointer",
+              textAlign: "left", transition: "all 0.15s",
+              fontFamily: "system-ui, sans-serif",
+              display: "flex", alignItems: "center", gap: 8,
+            }}
+            onMouseEnter={(e) => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = `0 6px 20px ${d.color}22`; }}
+            onMouseLeave={(e) => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}
+          >
+            <span style={{ fontSize: 18 }}>
+              {d.label.startsWith("Toast") ? "🔔" : d.label.startsWith("Chained") ? "🔗" : d.label === "HTML Content" ? "🎨" : d.label === "Textarea" ? "💬" : d.label === "Auto-close (3s)" ? "⏱" : "◆"}
+            </span>
+            {d.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Activity log */}
+      {log.length > 0 && (
+        <div style={{ maxWidth: 700, margin: "28px auto 0" }}>
+          <p style={{ margin: "0 0 10px", fontSize: 12, fontWeight: 700, color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+            Activity log
+          </p>
+          <div style={{ background: "#fff", borderRadius: 12, border: "1px solid #e5e7eb", overflow: "hidden" }}>
+            {log.map((l, i) => (
+              <div key={l.id} style={{
+                padding: "10px 16px", fontSize: 13, color: i === 0 ? "#111827" : "#6b7280",
+                borderBottom: i < log.length - 1 ? "1px solid #f3f4f6" : "none",
+                fontWeight: i === 0 ? 600 : 400, transition: "all 0.2s",
+              }}>
+                {l.msg}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Usage snippet */}
+      <div style={{ maxWidth: 700, margin: "28px auto 0" }}>
+        <p style={{ margin: "0 0 10px", fontSize: 12, fontWeight: 700, color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+          Usage
+        </p>
+        <div style={{ background: "#1e1e2e", borderRadius: 12, padding: "20px 24px", overflowX: "auto" }}>
+          <pre style={{ margin: 0, fontSize: 13, lineHeight: 1.7, color: "#cdd6f4", fontFamily: "'Fira Code', 'Cascadia Code', monospace" }}>{
+`// Wrap your app
+<SweetProvider>
+  <App />
+</SweetProvider>
+
+// Use anywhere in your components
+const swal = useSweet()
+
+await swal.success("Saved!", "Your changes were saved.")
+await swal.error("Failed!", "Something went wrong.")
+const ok = await swal.confirm("Delete?", "This is permanent.")
+const val = await swal.prompt("Name?", "Full name", "Jane…")
+swal.toast("Done!", "Profile updated.", "success")
+
+// Full control with .fire()
+await swal.fire({
+  title: "Custom dialog",
+  text: "With full options",
+  icon: "question",
+  showCancelButton: true,
+  confirmButtonText: "Yes, do it",
+  timer: 5000,
+})`
+          }</pre>
+        </div>
+      </div>
+    </div>
+  );
+
+// // ─── Root ─────────────────────────────────────────────────────────────────────
+// export default function App() {
+//   return (
+//     <SweetProvider>
+//       <Demo />
+//     </SweetProvider>
+//   );
+// }
