@@ -32,7 +32,7 @@ export function ServicesOverview() {
   ];
 
   return (
-    <section className="py-32 bg-white dark:bg-[#0F172A]">
+    <section className="py-20 md:py-32 bg-white dark:bg-[#0F172A]">
       <div className="container mx-auto px-4 md:px-6 max-w-7xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-6">
           <div className="max-w-2xl">
@@ -59,8 +59,8 @@ export function ServicesOverview() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
           {/* Card 1: Large Span */}
           <div className="md:col-span-8 group relative bg-black/[0.03] dark:bg-white/[0.03] p-1.5 rounded-[2rem] ring-1 ring-black/5 dark:ring-white/5">
-            <Link href={`/services/${services[0].slug}`} className="block h-full bg-white dark:bg-[#0F172A] rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
-              <div className="flex flex-col h-full justify-between min-h-[300px]">
+            <Link href={`/services/${services[0].slug}`} className="block h-full bg-white dark:bg-[#0F172A] rounded-[calc(2rem-0.375rem)] p-6 md:p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
+              <div className="flex flex-col h-full justify-between min-h-[250px] md:min-h-[300px]">
                 <div className="w-12 h-12 rounded-full border border-brand-navy/10 dark:border-white/10 flex items-center justify-center text-brand-navy dark:text-white mb-8">
                   <span className="font-serif italic font-bold">01</span>
                 </div>
@@ -78,8 +78,8 @@ export function ServicesOverview() {
 
           {/* Card 2: Small Span */}
           <div className="md:col-span-4 group relative bg-black/[0.03] dark:bg-white/[0.03] p-1.5 rounded-[2rem] ring-1 ring-black/5 dark:ring-white/5">
-            <Link href={`/services/${services[1].slug}`} className="block h-full bg-brand-navy text-white rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
-              <div className="flex flex-col h-full justify-between min-h-[300px]">
+            <Link href={`/services/${services[1].slug}`} className="block h-full bg-brand-navy text-white rounded-[calc(2rem-0.375rem)] p-6 md:p-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
+              <div className="flex flex-col h-full justify-between min-h-[250px] md:min-h-[300px]">
                 <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white mb-8">
                   <span className="font-serif italic font-bold text-brand-gold">02</span>
                 </div>
@@ -97,8 +97,8 @@ export function ServicesOverview() {
 
           {/* Card 3: Small Span */}
           <div className="md:col-span-5 group relative bg-[#FDFBF7] dark:bg-[#0B1120] p-1.5 rounded-[2rem] ring-1 ring-black/5 dark:ring-white/5">
-            <Link href={`/services/${services[2].slug}`} className="block h-full bg-white dark:bg-[#0F172A] rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
-              <div className="flex flex-col h-full justify-between min-h-[300px]">
+            <Link href={`/services/${services[2].slug}`} className="block h-full bg-white dark:bg-[#0F172A] rounded-[calc(2rem-0.375rem)] p-6 md:p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
+              <div className="flex flex-col h-full justify-between min-h-[250px] md:min-h-[300px]">
                 <div className="w-12 h-12 rounded-full border border-brand-navy/10 dark:border-white/10 flex items-center justify-center text-brand-navy dark:text-white mb-8">
                   <span className="font-serif italic font-bold">03</span>
                 </div>
@@ -116,8 +116,8 @@ export function ServicesOverview() {
 
           {/* Card 4: Large Span */}
           <div className="md:col-span-7 group relative bg-black/[0.03] dark:bg-white/[0.03] p-1.5 rounded-[2rem] ring-1 ring-black/5 dark:ring-white/5">
-            <Link href={`/services/${services[3].slug}`} className="block h-full bg-white dark:bg-[#0F172A] rounded-[calc(2rem-0.375rem)] p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
-              <div className="flex flex-col h-full justify-between min-h-[300px]">
+            <Link href={`/services/${services[3].slug}`} className="block h-full bg-white dark:bg-[#0F172A] rounded-[calc(2rem-0.375rem)] p-6 md:p-10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.02)] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[0.99]">
+              <div className="flex flex-col h-full justify-between min-h-[250px] md:min-h-[300px]">
                 <div className="w-12 h-12 rounded-full border border-brand-navy/10 dark:border-white/10 flex items-center justify-center text-brand-navy dark:text-white mb-8">
                   <span className="font-serif italic font-bold">04</span>
                 </div>

@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { notFound } from 'next/navigation';
 import { servicesList } from '@/config/services';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 
 export default async function ServicePage({
@@ -32,11 +32,9 @@ export default async function ServicePage({
           </p>
         </div>
         
-        <Button variant="gold" size="lg" asChild>
-          <Link href="/contact">
-            Contact us about this service
-          </Link>
-        </Button>
+        <Link href="/contact" className={buttonVariants({ variant: "gold", size: "lg" })}>
+          Contact us about this service
+        </Link>
       </div>
     </div>
   );

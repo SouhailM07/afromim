@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 
 export default function InternationalBusinessPage() {
@@ -45,11 +45,9 @@ export default function InternationalBusinessPage() {
           </div>
           
           <div className="mt-16 text-center">
-            <Button variant="gold" size="lg" asChild>
-              <Link href="/contact">
-                Parler de votre projet
-              </Link>
-            </Button>
+            <Link href="/contact" className={buttonVariants({ variant: "gold", size: "lg" })}>
+              Parler de votre projet
+            </Link>
           </div>
         </div>
       </div>

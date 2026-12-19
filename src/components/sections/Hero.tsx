@@ -9,7 +9,7 @@ export function Hero() {
   const tCommon = useTranslations('common');
 
   return (
-    <section className="relative h-[100dvh] w-full flex items-center justify-center bg-white dark:bg-[#0F172A] overflow-hidden">
+    <section className="relative min-h-[100dvh] w-full flex items-center justify-center bg-white dark:bg-[#0F172A] overflow-hidden py-24 md:py-0">
       {/* Subtle film grain overlay for Editorial Luxury feel */}
       <div className="absolute inset-0 z-0 opacity-[0.03] mix-blend-multiply pointer-events-none" 
            style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }} 
@@ -21,9 +21,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.32, 0.72, 0, 1] }}
-            className="max-w-xl"
+            className="max-w-xl order-last lg:order-none text-center lg:text-left flex flex-col items-center lg:items-start"
           >
-            <div className="inline-flex items-center rounded-full px-4 py-1.5 border border-brand-navy/10 dark:border-white/10 bg-white/50 dark:bg-white/10 backdrop-blur-md mb-6">
+            <div className="inline-flex items-center rounded-full px-4 py-1.5 border border-brand-navy/10 dark:border-white/10 bg-white/50 dark:bg-white/10 backdrop-blur-md mb-6 mx-auto lg:mx-0">
               <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-navy/80 dark:text-white/80">
                 {t('heroEyebrow')}
               </span>
@@ -60,7 +60,7 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
             animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
             transition={{ duration: 1, delay: 0.2, ease: [0.32, 0.72, 0, 1] }}
-            className="flex justify-center"
+            className="flex justify-center order-first lg:order-none mb-8 lg:mb-0"
           >
             <div className="relative w-48 h-48 md:w-72 md:h-72 lg:w-[350px] lg:h-[350px] flex items-center justify-center overflow-hidden">
               <img 

@@ -22,7 +22,7 @@ export function TrustSection() {
   ];
 
   return (
-    <section className="py-32 bg-[#FDFBF7] dark:bg-[#0B1120] relative z-20 border-t border-brand-navy/5 dark:border-white/5">
+    <section className="py-20 md:py-32 bg-[#FDFBF7] dark:bg-[#0B1120] relative z-20 border-t border-brand-navy/5 dark:border-white/5">
       <div className="container mx-auto px-4 md:px-6 max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8">
           
